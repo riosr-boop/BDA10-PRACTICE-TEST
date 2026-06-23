@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structure & Vocabulary Test — Unit 9 & 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1A1A2E;
+    --teal:#3BADA0;
+    --rosa:#E8325A;
+    --cream:#F5EFE0;
+    --mostaza:#F0A500;
+    --lavanda:#7B5EA7;
+    --ink:#23233a;
+    --ok:#2e9e6b;
+    --okbg:#e7f7ef;
+    --bad:#E8325A;
+    --badbg:#fdebef;
+    --line:#e7e2d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Nunito',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.55;
+    padding-bottom:120px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--navy);
+    color:#fff;
+    padding:46px 22px 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .float{position:absolute;opacity:.18;font-size:2.4rem;animation:bob 5s ease-in-out infinite}
+  .hero .f1{top:18px;left:8%;animation-delay:0s}
+  .hero .f2{top:60px;right:10%;animation-delay:1.2s}
+  .hero .f3{bottom:18px;left:16%;animation-delay:2.1s}
+  .hero .f4{bottom:30px;right:18%;animation-delay:.6s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .eyebrow{
+    font-weight:800;letter-spacing:3px;font-size:.8rem;
+    color:var(--mostaza);text-transform:uppercase;margin-bottom:10px;
+  }
+  .hero h1{
+    font-family:'Fredoka One',cursive;font-weight:400;
+    font-size:2.5rem;line-height:1.1;margin-bottom:8px;
+  }
+  .hero p.sub{font-size:1.05rem;opacity:.85;max-width:560px;margin:0 auto}
+  .meta{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;
+  }
+  .pill{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+    padding:7px 16px;border-radius:30px;font-weight:700;font-size:.9rem;
+  }
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{max-width:780px;margin:0 auto;padding:26px 18px}
+
+  .section-head{
+    margin:34px 0 6px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .section-head .num{
+    font-family:'Fredoka One',cursive;font-size:1.4rem;color:#fff;
+    background:var(--teal);width:46px;height:46px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    box-shadow:0 6px 0 rgba(59,173,160,.35);
+  }
+  .section-head.alt .num{background:var(--lavanda);box-shadow:0 6px 0 rgba(123,94,167,.35)}
+  .section-head.alt2 .num{background:var(--mostaza);box-shadow:0 6px 0 rgba(240,165,0,.35)}
+  .section-head h2{
+    font-family:'Fredoka One',cursive;font-weight:400;font-size:1.35rem;color:var(--navy);
+  }
+
+  .directions{
+    background:#fff;border:2px dashed var(--line);border-radius:14px;
+    padding:16px 18px;font-size:.95rem;color:#555;margin-bottom:18px;
+  }
+  .directions b{color:var(--navy)}
+  .example{
+    margin-top:10px;background:var(--cream);border-radius:10px;padding:10px 14px;
+    font-size:.9rem;display:flex;gap:24px;flex-wrap:wrap;
+  }
+  .example code{font-family:'Nunito',monospace;background:#fff;padding:1px 6px;border-radius:6px;border:1px solid var(--line)}
+
+  /* ---------- QUESTION CARD ---------- */
+  .q{
+    background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:16px;
+    box-shadow:0 3px 0 var(--line);border:2px solid transparent;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .q .qhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+  .q .qn{
+    font-family:'Fredoka One',cursive;color:var(--rosa);font-size:1.05rem;
+    background:var(--badbg);min-width:34px;height:34px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .q .qtext{font-size:1.12rem;font-weight:700;color:var(--ink);padding-top:3px}
+  .q .qtext u{text-decoration:none;border-bottom:2px solid var(--mostaza);padding:0 2px;font-weight:800}
+  .q .qtext sup{color:var(--teal);font-weight:800;font-size:.7em;margin-right:1px}
+
+  .opts{display:grid;gap:9px}
+  .opt{
+    display:flex;align-items:center;gap:11px;
+    border:2px solid var(--line);border-radius:11px;padding:11px 14px;
+    cursor:pointer;font-size:1.02rem;font-weight:600;background:#fff;
+    transition:all .15s;user-select:none;
+  }
+  .opt:hover{border-color:var(--teal);transform:translateX(2px)}
+  .opt .mark{
+    width:24px;height:24px;border-radius:7px;border:2px solid #cfc8b8;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-weight:800;color:#9a917c;font-size:.85rem;background:#faf7ef;
+  }
+  .opt.sel{border-color:var(--teal);background:#effbf9}
+  .opt.sel .mark{background:var(--teal);border-color:var(--teal);color:#fff}
+
+  /* graded states */
+  .q.correct{border-color:var(--ok)}
+  .q.incorrect{border-color:var(--bad)}
+  .opt.right{border-color:var(--ok);background:var(--okbg)}
+  .opt.right .mark{background:var(--ok);border-color:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .mark{background:var(--bad);border-color:var(--bad);color:#fff}
+  .graded .opt{cursor:default;pointer-events:none}
+  .graded .opt:hover{transform:none}
+
+  /* ---------- BAR ---------- */
+  .bar{
+    position:fixed;bottom:0;left:0;right:0;z-index:50;
+    background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:14px 20px;box-shadow:0 -6px 18px rgba(0,0,0,.18);
+  }
+  .progress{font-weight:800;font-size:.95rem}
+  .progress .track{
+    display:inline-block;width:120px;height:9px;border-radius:6px;
+    background:rgba(255,255,255,.18);overflow:hidden;vertical-align:middle;margin-left:10px;
+  }
+  .progress .fill{display:block;height:100%;width:0;background:var(--mostaza);transition:width .3s}
+  .btn{
+    font-family:'Fredoka One',cursive;font-size:1.05rem;color:#fff;
+    background:var(--rosa);border:none;border-radius:12px;padding:12px 26px;
+    cursor:pointer;box-shadow:0 4px 0 #b41f43;transition:transform .1s;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b41f43}
+  .btn.ghost{background:transparent;box-shadow:none;border:2px solid rgba(255,255,255,.35);padding:10px 20px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  /* ---------- RESULTS ---------- */
+  #results{display:none;margin:24px 0 8px;text-align:center}
+  .scorecard{
+    background:#fff;border-radius:20px;padding:30px 24px;
+    box-shadow:0 4px 0 var(--line);border-top:8px solid var(--teal);
+  }
+  .scorecard.fail{border-top-color:var(--rosa)}
+  .scorecard .big{
+    font-family:'Fredoka One',cursive;font-size:3.4rem;color:var(--navy);line-height:1;
+  }
+  .scorecard .pts{font-size:1.1rem;font-weight:700;color:#666;margin-top:6px}
+  .scorecard .msg{font-size:1.15rem;font-weight:700;margin-top:14px;color:var(--ink)}
+  .ringwrap{position:relative;width:130px;height:130px;margin:6px auto 4px}
+  .ringwrap svg{transform:rotate(-90deg)}
+  .ringwrap .pct{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:'Fredoka One',cursive;font-size:1.7rem;color:var(--navy);
+  }
+
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;display:none}
+
+  @media (max-width:560px){
+    .hero h1{font-size:2rem}
+    .progress .track{width:80px}
+    .btn{padding:11px 18px;font-size:.95rem}
+    .example{flex-direction:column;gap:8px}
+  }
+  @media print{
+    .bar,.hero .float{display:none}
+    body{background:#fff;padding-bottom:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="float f1">📚</span><span class="float f2">✏️</span>
+  <span class="float f3">🍎</span><span class="float f4">🗓️</span>
+  <div class="eyebrow">Centro Boliviano Americano · Unit 9 &amp; 10</div>
+  <h1>Structure &amp; Vocabulary Test</h1>
+  <p class="sub">How much / How many · Some / Any · Would like · Simple past · Be going to</p>
+  <div class="meta">
+    <span class="pill">20 questions</span>
+    <span class="pill">1.5 pts each</span>
+    <span class="pill">Total: 30 pts</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== SECTION I ===== -->
+  <div class="section-head"><span class="num">I</span><h2>Structure &amp; Vocabulary</h2></div>
+  <div class="directions">
+    These questions are incomplete sentences. Below each one there are four words or phrases, marked <b>A, B, C,</b> and <b>D</b>. Choose the one word or phrase that <b>best completes</b> the sentence.
+    <div class="example">
+      <span><b>Structure:</b> I ___ a student. <code>am</code> ✔</span>
+      <span><b>Vocabulary:</b> I have brown ___. <code>eyes</code> ✔</span>
+    </div>
+  </div>
+  <div id="sec1"></div>
+
+  <!-- ===== SECTION II ===== -->
+  <div class="section-head alt"><span class="num">II</span><h2>Read &amp; Complete the Conversation</h2></div>
+  <div class="directions">
+    Read each short conversation and choose the answer that <b>best completes</b> it. Mark <b>A, B, C,</b> or <b>D</b>.
+  </div>
+  <div id="sec2"></div>
+
+  <!-- ===== SECTION III ===== -->
+  <div class="section-head alt2"><span class="num">III</span><h2>Written Expression</h2></div>
+  <div class="directions">
+    Each sentence has four <u style="text-decoration:none;border-bottom:2px solid var(--mostaza)">underlined</u> parts, marked <b>A, B, C,</b> and <b>D</b>. Choose the one part that <b>must be changed</b> for the sentence to be correct.
+    <div class="example">
+      <span><b>Example:</b> I am a student. <sup style="color:var(--teal)">A</sup>He is not a teacher. → change <code>He is</code> to <code>I am</code></span>
+    </div>
+  </div>
+  <div id="sec3"></div>
+
+  <!-- ===== RESULTS ===== -->
+  <div id="results">
+    <div class="scorecard" id="scorecard">
+      <div class="ringwrap">
+        <svg width="130" height="130">
+          <circle cx="65" cy="65" r="56" fill="none" stroke="#eee" stroke-width="12"/>
+          <circle id="ring" cx="65" cy="65" r="56" fill="none" stroke="var(--teal)" stroke-width="12"
+                  stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352"/>
+        </svg>
+        <div class="pct" id="pct">0%</div>
+      </div>
+      <div class="big" id="scoreNum">0 / 20</div>
+      <div class="pts" id="scorePts">0 of 30 points</div>
+      <div class="msg" id="scoreMsg"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== STICKY BAR ===== -->
+<div class="bar">
+  <div class="progress">
+    <span id="answeredTxt">0 / 20</span>
+    <span class="track"><span class="fill" id="fill"></span></span>
+  </div>
+  <div style="display:flex;gap:10px">
+    <button class="btn ghost" id="resetBtn" style="display:none" onclick="resetTest()">Try again</button>
+    <button class="btn" id="gradeBtn" onclick="gradeTest()">Submit answers</button>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+/* ===== QUESTION BANK ===== */
+const QUESTIONS = [
+  // --- Section I: Structure & Vocabulary (how much/many, some/any, would like, vocab, a/an, past, going to, dates, born) ---
+  {sec:1, text:"___ juice do you want?", opts:["How many","How much","Many","Any"], correct:1},
+  {sec:1, text:"We didn't buy ___ bananas.", opts:["some","any","a","much"], correct:1},
+  {sec:1, text:"I ___ a cup of tea, please.", opts:["like to","would like","am liking","much"], correct:1},
+  {sec:1, text:"___ the water before you add the pasta.", opts:["Bake","Chop","Boil","Pour"], correct:2},
+  {sec:1, text:"Can I have ___ orange?", opts:["a","an","much","any"], correct:1},
+  {sec:1, text:"Where did you ___ last weekend?", opts:["to go","went","goes","go"], correct:3},
+  {sec:1, text:"They ___ buy a new car next month.", opts:["are","going to","are going to","is going to"], correct:2},
+  {sec:1, text:"My birthday is ___ December.", opts:["on","at","in","the"], correct:2},
+  {sec:1, text:"She ___ born in 1995.", opts:["am","were","was","did"], correct:2},
+
+  // --- Section II: Read & complete (A/B/C/D) ---
+  {sec:2, text:"A: How much rice do we need?<br>B: ____________________.",
+   opts:["There are five apples","We need a lot","I love vegetables","Eggs and bread?"], correct:1},
+  {sec:2, text:"A: Did he study in Argentina?<br>B: ____________________.",
+   opts:["Yes, he did","I was born in 1990","He likes coffee","She got married in 2010"], correct:0},
+  {sec:2, text:"A: ____________________?<br>B: Yes, please.",
+   opts:["How much milk is there","Would you like a sandwich","What foods do you like","How many guests are there"], correct:1},
+  {sec:2, text:"A: When are you going to travel?<br>B: ____________________.",
+   opts:["They bought a house","At school","On June 10","I moved to Sucre"], correct:2},
+
+  // --- Section III: Written Expression (find the error) ---
+  {sec:3, text:'How <u><sup>A</sup>much</u> apples <u><sup>B</sup>are</u> there <u><sup>C</sup>in</u> the <u><sup>D</sup>basket</u>?',
+   opts:["much","are","in","basket"], correct:0},
+  {sec:3, text:'There <u><sup>A</sup>isn\'t</u> <u><sup>B</sup>some</u> sugar <u><sup>C</sup>in</u> my <u><sup>D</sup>coffee</u>.',
+   opts:["isn't","some","in","coffee"], correct:1},
+  {sec:3, text:'She <u><sup>A</sup>didn\'t</u> buy <u><sup>B</sup>some</u> vegetables <u><sup>C</sup>at</u> the <u><sup>D</sup>market</u>.',
+   opts:["didn't","some","at","market"], correct:1},
+  {sec:3, text:'My <u><sup>A</sup>parents</u> <u><sup>B</sup>traveled</u> to Brazil last year. <u><sup>C</sup>He</u> had a great <u><sup>D</sup>time</u>!',
+   opts:["parents","traveled","He","time"], correct:2},
+  {sec:3, text:'Daniel <u><sup>A</sup>was</u> born <u><sup>B</sup>in</u> August 9 in Oruro. <u><sup>C</sup>He</u> studied <u><sup>D</sup>with</u> his cousin.',
+   opts:["was","in","He","with"], correct:1},
+  {sec:3, text:'I <u><sup>A</sup>am</u> from Chile. <u><sup>B</sup>Where</u> did you <u><sup>C</sup>studied</u> <u><sup>D</sup>before</u>?',
+   opts:["am","Where","studied","before"], correct:2},
+  {sec:3, text:'When <u><sup>A</sup>is</u> the <u><sup>B</sup>party</u>? It\'s <u><sup>C</sup>going</u> to be <u><sup>D</sup>in</u> Sunday.',
+   opts:["is","party","going","in"], correct:3},
+];
+
+const LETTERS = ["A","B","C","D"];
+const answers = {};       // index -> selected opt
+let graded = false;
+
+/* ===== RENDER ===== */
+function render(){
+  const buckets = {1:document.getElementById('sec1'),2:document.getElementById('sec2'),3:document.getElementById('sec3')};
+  QUESTIONS.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className='q';
+    card.id='q'+i;
+    const opts = q.opts.map((o,oi)=>`
+      <div class="opt" data-q="${i}" data-o="${oi}" onclick="pick(${i},${oi})">
+        <span class="mark">${LETTERS[oi]}</span><span>${o}</span>
+      </div>`).join('');
+    card.innerHTML = `
+      <div class="qhead">
+        <span class="qn">${i+1}</span>
+        <span class="qtext">${q.text}</span>
+      </div>
+      <div class="opts">${opts}</div>`;
+    buckets[q.sec].appendChild(card);
+  });
+}
+
+function pick(qi,oi){
+  if(graded) return;
+  answers[qi]=oi;
+  document.querySelectorAll(`#q${qi} .opt`).forEach(el=>el.classList.remove('sel'));
+  document.querySelector(`#q${qi} .opt[data-o="${oi}"]`).classList.add('sel');
+  updateProgress();
+}
+
+function updateProgress(){
+  const n = Object.keys(answers).length;
+  document.getElementById('answeredTxt').textContent = n+' / '+QUESTIONS.length;
+  document.getElementById('fill').style.width = (n/QUESTIONS.length*100)+'%';
+}
+
+/* ===== GRADE ===== */
+function gradeTest(){
+  if(graded) return;
+  const unanswered = QUESTIONS.length - Object.keys(answers).length;
+  if(unanswered>0){
+    if(!confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) return;
+  }
+  graded=true;
+  let score=0;
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById('q'+i);
+    card.classList.add('graded');
+    const sel=answers[i];
+    const right=card.querySelector(`.opt[data-o="${q.correct}"]`);
+    right.classList.add('right');
+    if(sel===q.correct){ score++; card.classList.add('correct'); }
+    else{
+      card.classList.add('incorrect');
+      if(sel!==undefined) card.querySelector(`.opt[data-o="${sel}"]`).classList.add('wrong');
+    }
+  });
+  showResults(score);
+}
+
+function showResults(score){
+  const total=QUESTIONS.length;
+  const pct=Math.round(score/total*100);
+  const pts=(score*1.5).toFixed(1).replace(/\.0$/,'');
+  const res=document.getElementById('results');
+  const sc=document.getElementById('scorecard');
+  document.getElementById('scoreNum').textContent=`${score} / ${total}`;
+  document.getElementById('scorePts').textContent=`${pts} of 30 points`;
+  document.getElementById('pct').textContent=pct+'%';
+
+  // ring
+  const circ=352, off=circ-(circ*pct/100);
+  const ring=document.getElementById('ring');
+  setTimeout(()=>{ring.style.transition='stroke-dashoffset 1s ease';ring.style.strokeDashoffset=off;},100);
+
+  let msg;
+  if(pct>=90){msg="Outstanding! 🌟 Excellent work.";}
+  else if(pct>=70){msg="Well done! You passed. 👏";}
+  else if(pct>=50){msg="Almost there — review and try again. 💪";ring.style.stroke='var(--mostaza)';}
+  else{msg="Keep practicing — you'll get it! 📖";sc.classList.add('fail');ring.style.stroke='var(--rosa)';}
+  document.getElementById('scoreMsg').textContent=msg;
+
+  res.style.display='block';
+  document.getElementById('gradeBtn').disabled=true;
+  document.getElementById('gradeBtn').textContent='Submitted';
+  document.getElementById('resetBtn').style.display='inline-block';
+  res.scrollIntoView({behavior:'smooth'});
+  if(pct>=70) launchConfetti();
+}
+
+function resetTest(){
+  for(const k in answers) delete answers[k];
+  graded=false;
+  document.getElementById('sec1').innerHTML='';
+  document.getElementById('sec2').innerHTML='';
+  document.getElementById('sec3').innerHTML='';
+  render();
+  updateProgress();
+  document.getElementById('results').style.display='none';
+  document.getElementById('scorecard').classList.remove('fail');
+  document.getElementById('ring').style.strokeDashoffset=352;
+  document.getElementById('ring').style.stroke='var(--teal)';
+  document.getElementById('gradeBtn').disabled=false;
+  document.getElementById('gradeBtn').textContent='Submit answers';
+  document.getElementById('resetBtn').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===== CONFETTI ===== */
+function launchConfetti(){
+  const cv=document.getElementById('confetti');
+  cv.style.display='block';
+  const ctx=cv.getContext('2d');
+  cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#E8325A','#3BADA0','#F0A500','#7B5EA7','#fff'];
+  const P=Array.from({length:140},()=>({
+    x:Math.random()*cv.width,y:-20-Math.random()*cv.height,
+    s:6+Math.random()*8,c:cols[Math.floor(Math.random()*cols.length)],
+    vy:2+Math.random()*4,vx:-2+Math.random()*4,r:Math.random()*6,vr:-.2+Math.random()*.4
+  }));
+  let t=0;
+  (function anim(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{
+      p.y+=p.vy;p.x+=p.vx;p.r+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+      ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore();
+    });
+    t++;
+    if(t<200) requestAnimationFrame(anim);
+    else cv.style.display='none';
+  })();
+}
+
+render();
+updateProgress();
+</script>
+</body>
+</html>
